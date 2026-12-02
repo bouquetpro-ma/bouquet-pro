@@ -1,0 +1,15 @@
+name: keepalive
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase (read-only public config call)
+        run: |
+          curl -fsS --retry 3 -X POST \
+            -H "apikey: sb_publishable_Y68y5_V03fS1-K286wkVxQ_lYJmQe5i" \
+            -H "Content-Type: application/json" -d '{}' \
+            https://ulmfwopsxlwnevrzrthp.supabase.co/rest/v1/rpc/get_config > /dev/null
